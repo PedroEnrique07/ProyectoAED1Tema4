@@ -1,0 +1,9 @@
+
+.venv/
+rutas
+data/*.dat
+data/*.graph
+__pycache__/
+*.pyc
+*.swp
+ruta.html
