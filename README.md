@@ -23,19 +23,21 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-## Descargar y preparar los datos
+## Preparar y compilar el proyecto
 
-Con el entorno virtual activado:
+Con el entorno virtual activado, ejecuta:
 
 ```bash
-make preparar
+make
 ```
 
-Esto ejecuta `scripts/descargar_datos.py` y `scripts/preprocesar_datos.py`.
+Este comando realiza automáticamente los siguientes pasos:
 
-El primer script descarga los archivos `airports.dat` y `routes.dat` de OpenFlights. El segundo procesa la información y genera `data/airports.graph`, el fichero de texto que lee el programa C++.
+1. Descarga los archivos `airports.dat` y `routes.dat` de OpenFlights.
+2. Procesa los datos y genera `data/airports.graph`, el fichero de texto que lee el programa C++.
+3. Compila el programa y genera el ejecutable `rutas`.
 
-Los datos utilizados son históricos y corresponden a las versiones disponibles de OpenFlights, por lo que no representan necesariamente las conexiones aéreas actuales. Los ficheros descargados y el grafo generado no se incluyen en Git porque pueden regenerarse.
+Los datos utilizados son históricos y corresponden a las versiones disponibles de OpenFlights, por lo que no representan necesariamente las conexiones aéreas actuales.
 
 ## Calcular una ruta
 
@@ -57,7 +59,7 @@ Añade `--mapa` al ejecutar el programa:
 
 El programa genera `ruta.html`, que representa la ruta calculada sobre un mapa interactivo utilizando [Leaflet](https://leafletjs.com/). Se muestran los aeropuertos del recorrido y las conexiones entre ellos.
 
-El archivo se abre automáticamente en el navegador. Si no se abre, puedes abrir `ruta.html` manualmente. Para visualizar el mapa es necesaria una conexión a Internet.
+El archivo se abre automáticamente en el navegador. Si no se abre, puedes abrir `ruta.html` manualmente.
 
 ## Medir tiempos de ejecución
 
@@ -75,5 +77,5 @@ El script ejecuta el algoritmo varias veces para distintas parejas de aeropuerto
 - `scripts/descargar_datos.py`: descarga los datos de OpenFlights.
 - `scripts/preprocesar_datos.py`: procesa los datos y genera el grafo.
 - `scripts/medir_tiempos.py`: realiza las mediciones de tiempos de ejecución.
-- `Makefile`: compilación y tareas habituales.
+- `Makefile`: automatiza la descarga, el procesamiento de los datos y la compilación.
 - `requirements.txt`: dependencias de Python.
