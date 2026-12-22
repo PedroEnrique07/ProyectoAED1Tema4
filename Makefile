@@ -6,18 +6,15 @@ PYTHON := python3
 PROGRAMA := rutas
 FUENTE := src/main.cpp
 
-.PHONY: all descargar preparar clean
+.PHONY: all clean
 
-all: $(PROGRAMA)
+all:
+	$(PYTHON) scripts/descargar_datos.py
+	$(PYTHON) scripts/preprocesar_datos.py
+	$(MAKE) $(PROGRAMA)
 
 $(PROGRAMA): $(FUENTE)
 	$(CXX) $(CXXFLAGS) $(FUENTE) -o $(PROGRAMA)
-
-descargar:
-	$(PYTHON) scripts/descargar_datos.py
-
-preparar: descargar
-	$(PYTHON) scripts/preprocesar_datos.py
 
 clean:
 	rm -f $(PROGRAMA)
