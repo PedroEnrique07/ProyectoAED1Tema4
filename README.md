@@ -21,7 +21,7 @@ git clone https://github.com/PedroEnrique07/ProyectoAED1Tema4.git
 cd ProyectoAED1Tema4
 ```
 
-Crea y activa un entorno virtual e instala las dependencias:
+Crea y activa un entorno virtual e instala las dependencias necesarias:
 
 ```bash
 python3 -m venv .venv
