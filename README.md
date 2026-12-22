@@ -14,7 +14,14 @@ El grafo se almacena mediante listas de adyacencia. Los códigos IATA permiten i
 
 ## Instalación
 
-Desde la carpeta del proyecto:
+Clona el repositorio y accede a la carpeta del proyecto:
+
+```bash
+git clone https://github.com/PedroEnrique07/ProyectoAED1Tema4.git
+cd ProyectoAED1Tema4
+```
+
+Crea y activa un entorno virtual e instala las dependencias:
 
 ```bash
 python3 -m venv .venv
