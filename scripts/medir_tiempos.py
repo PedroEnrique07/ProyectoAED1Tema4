@@ -1,41 +1,56 @@
-
 import subprocess
 import re
 import statistics
 
-parejas = [
-    ("MAD", "HND"),
-    ("LHR", "JFK"),
-    ("MAD", "SYD"),
-    ("SIN", "LHR")
-]
+categorias = {
+    "Vuelos directos intercontinentales": [
+        ("MAD", "JFK"),
+        ("LHR", "JFK"),
+        ("SIN", "LHR")
+    ],
 
-for origen, destino in parejas:
-    tiempos = []
+    "Rutas de largo recorrido con escalas": [
+        ("MAD", "SYD"),
+        ("MAD", "HND"),
+        ("LHR", "AKL")
+    ],
 
-    for i in range(10):
-        resultado = subprocess.run(
-            ["./rutas"],
-            input=f"{origen}\n{destino}\n",
-            capture_output=True,
-            text=True
-        )
+    "Conexiones regionales cortas": [
+        ("MAD", "BCN"),
+        ("MAD", "PMI"),
+        ("SIN", "KUL")
+    ]
+}
 
-        coincidencia = re.search(
-            r"Tiempo de ejecucion de Dijkstra: ([\d.]+) ms",
-            resultado.stdout
-        )
+for categoria, parejas in categorias.items():
+    print(f"\n{categoria}")
 
-        if coincidencia:
-            tiempos.append(float(coincidencia.group(1)))
+    for origen, destino in parejas:
+        tiempos = []
 
-    print(f"\n{origen} -> {destino}")
-    print(f"Ejecuciones válidas: {len(tiempos)}")
+        for i in range(10):
+            resultado = subprocess.run(
+                ["./rutas"],
+                input=f"{origen}\n{destino}\n",
+                capture_output=True,
+                text=True
+            )
 
-    if tiempos:
-        print(f"Media: {statistics.mean(tiempos):.6f} ms")
-        print(f"Mínimo: {min(tiempos):.6f} ms")
-        print(f"Máximo: {max(tiempos):.6f} ms")
-        print(f"Desviación típica: {statistics.pstdev(tiempos):.6f} ms")
-    else:
-        print("No se pudieron obtener mediciones.")
+            coincidencia = re.search(
+                r"Tiempo de ejecucion de Dijkstra: ([\d.]+) ms",
+                resultado.stdout
+            )
+
+            if coincidencia:
+                tiempos.append(float(coincidencia.group(1)))
+
+        print(f"\n{origen} -> {destino}")
+        print(f"Ejecuciones válidas: {len(tiempos)}")
+
+        if tiempos:
+            print(f"Media: {statistics.mean(tiempos):.6f} ms")
+            print(f"Mínimo: {min(tiempos):.6f} ms")
+            print(f"Máximo: {max(tiempos):.6f} ms")
+            print(f"Desviación típica: {statistics.pstdev(tiempos):.6f} ms")
+        else:
+            print("No se pudieron obtener mediciones.")
